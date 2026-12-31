@@ -70,21 +70,16 @@ namespace UniversityAP {
  public HashSet<string> Installed=new HashSet<string>();
  public int Disciplines=>Best.Count(n=>n>=3);
  public int[] Results()=>new[]{CertifiedCount,Careers.Count,UtilityCount,Allies,Battles,Installed.Count,Disciplines};
- // Keep the original AP slot targets intact for reconnect validation.
- [NonSerialized] internal bool optionalBattles;
- internal void ApplyLocalGoal(string slot){
-  optionalBattles=Balanced&&Goal==0&&Pool==null&&!string.IsNullOrEmpty(Key)&&Key==slot;
- }
- int TargetAt(int i)=>i==4&&optionalBattles?0:Targets[i];
+
  public bool MeetsTargets(){
   int[] actual=Results();
-  for(int i=0;i<Targets.Length;i++)if(actual[i]<TargetAt(i))return false;
+  for(int i=0;i<Targets.Length;i++)if(actual[i]<Targets[i])return false;
   return true;
  }
  public string Summary(bool second){
   string[] names={"upgrades","careers","utilities","allies","wins","artifacts","skills"};
   var actual=Results();var parts=new List<string>();
-  for(int i=second?3:0;i<(second?7:3);i++)if(TargetAt(i)>0)parts.Add(actual[i]+"/"+TargetAt(i)+" "+names[i]);
+  for(int i=second?3:0;i<(second?7:3);i++)if(Targets[i]>0)parts.Add(actual[i]+"/"+Targets[i]+" "+names[i]);
   return string.Join("   ",parts.ToArray());
  }
  // A plan can arrive from any world. Allow early use on crowded campuses.

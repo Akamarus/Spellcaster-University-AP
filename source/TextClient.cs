@@ -5,29 +5,7 @@ using UnityEngine;
 using Archipelago.MultiClient.Net;
 using Archipelago.MultiClient.Net.MessageLog.Messages;
 namespace UniversityAP {
-internal sealed class ManualGoal {
- object pending;
- float until;
- internal void Reset(){pending=null;until=0;}
- internal bool Handle(string line,object connection,float now,bool eligible,string slot,Action send,Action<string> log){
-  bool confirm=line.Equals("/forcegoal confirm",StringComparison.OrdinalIgnoreCase);
-  bool armed=pending!=null&&ReferenceEquals(connection,pending)&&now<until;
-  Reset();
-  if(!line.StartsWith("/forcegoal",StringComparison.OrdinalIgnoreCase))return false;
-  if(!eligible||connection==null){
-   log("Goal unavailable. Check your connected Quick Play slot and goal status.");
-  }else if(line.Equals("/forcegoal",StringComparison.OrdinalIgnoreCase)){
-   pending=connection;until=now+60;
-   log("WARNING   Report "+slot+" as finished without meeting the goal? This can trigger automatic release. Only with host approval, enter /forcegoal confirm within 60 seconds.");
-  }else if(confirm&&armed){
-   send();
-   log("Manual goal status sent for "+slot+". Check the server for release status.");
-  }else log("No goal sent. Enter /forcegoal first to review the confirmation.");
-  return true;
- }
-}
 public sealed partial class University {
- readonly ManualGoal manualGoal=new ManualGoal();
  readonly float[] sizes=new float[250];
  float cachedWidth,total;
  bool dirty=true;
@@ -40,7 +18,6 @@ public sealed partial class University {
  string draft="";
  GUIStyle received,sent,info,chat,entry;
  void ClearClient(){
-  manualGoal.Reset();
   tracking=false;category=page=0;
   big=false;fold=false;dirty=true;lines.Clear();draft="";unread=0;follow=true;position=Vector2.zero;
  }
@@ -91,11 +68,7 @@ public sealed partial class University {
   if(line.Length==0)return;
   try{
    follow=true;
-   if(manualGoal.Handle(line,session,Time.realtimeSinceStartup,
-      mode=="AP"&&QuickLive&&!goalSent&&!P.Won,lastSlot,
-      ()=>{session.SetGoalAchieved();goalSent=true;},text=>AddLine(text))){
-    draft="";return;
-   }
+   if(line.StartsWith("/")){AddLine("Use ! for Archipelago commands. Slash commands stay local.");draft="";return;}
    session.Say(line);draft="";
   }
   catch(Exception e){AddLine("ERROR   "+e.Message);}

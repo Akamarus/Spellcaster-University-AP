@@ -102,10 +102,7 @@ class TrackerTest {
     throw new Exception("duplicate animals or premature checks");
    latest=JsonConvert.DeserializeObject<Progress>(JsonConvert.SerializeObject(latest));
    if(!latest.ExpandedPool||latest.Installed.Count!=1)throw new Exception("reload");
-   foreach(string line in File.ReadAllLines("../../../ArtifactSources.csv").Skip(1)){
-    var row=line.Split(',');
-    if(row[2]=="Deck")latest.RecordArtifact(row[0],add);
-   }
+   foreach(string id in File.ReadAllLines("../../tests/DeckArtifacts.txt"))latest.RecordArtifact(id,add);
    latest.Admitted=1000;latest.Graduated=600;
    for(int j=0;j<5;j++){latest.Mana[j]=100000;latest.Reputation(j,100,add);}
    for(int j=0;j<15;j++)latest.Best[j]=5;
@@ -137,22 +134,6 @@ class TrackerTest {
  string data=File.ReadAllText(f).Split(new[]{"<!--SUAP1:"},StringSplitOptions.None).Last().Split(new[]{"-->"},StringSplitOptions.None)[0];
  var p=JsonConvert.DeserializeObject<Progress>(System.Text.Encoding.UTF8.GetString(Convert.FromBase64String(data)));
  Set("P",p);
- var apply=typeof(Progress).GetMethod("ApplyLocalGoal",mask);
- var config=Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(Path.GetDirectoryName(Path.GetFullPath(f)))),"OptionalBattles.txt");
- var slot=File.Exists(config)?File.ReadAllText(config).Trim():null;
- bool old=p.Won;
- apply.Invoke(p,new object[]{slot+"-mismatch"});
- if(old!=p.Won)throw new Exception("unrelated slot");
- apply.Invoke(p,new object[]{slot});
- if(slot!=null&&p.Key==slot&&p.Balanced&&p.Goal==0){
-  var reference=JsonConvert.DeserializeObject<Progress>(JsonConvert.SerializeObject(p));
-  reference.Targets[4]=0;
-  if(p.Won!=reference.Won||p.Summary(true).Contains("wins"))throw new Exception("goal");
-  Console.WriteLine("PASS local Grandmaster won="+p.Won+" "+p.Summary(false)+" "+p.Summary(true));
-  p.Graduated-=p.GradGoal;
-  if(p.Won)throw new Exception("graduate gate");
-  p.Graduated+=p.GradGoal;
- }
  for(int pass=0;pass<3;pass++){
  if(pass==1){p.Release=p.Individual=p.Campus=true;p.Active=Enumerable.Range(1,600).ToArray();p.Checks.Clear();}
  if(pass==2)p.Checks.UnionWith(p.Active);

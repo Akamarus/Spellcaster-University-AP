@@ -27,7 +27,6 @@ class Prepare {
   return IsProcessInJob(process.Handle,IntPtr.Zero,out grouped)?grouped.ToString():"unknown";
  }
  static string root=AppDomain.CurrentDomain.BaseDirectory;
- static string home=Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
  static string P(params string[] parts){return Path.Combine(parts);}
  static void Copy(string path,string dir){
   if(File.Exists(path)){File.Copy(path,P(dir,Path.GetFileName(path)),true);return;}
@@ -48,21 +47,50 @@ class Prepare {
    string game=P(library,"steamapps","common","Spellcaster University");
    if(File.Exists(P(game,"Spellcaster University_Data","Managed","Assembly-CSharp.dll")))return game;
   }
-  throw new IOException("Install the Windows Steam version of Spellcaster University first.");
+  Console.WriteLine("I couldn't find Spellcaster University. In Steam, right-click the game and choose Manage > Browse local files.");
+  Console.Write("Paste the folder path here and press Enter: ");
+  var folder=(Console.ReadLine()??"").Trim().Trim('"');
+  Ensure(Directory.Exists(folder)&&File.Exists(P(folder,"Spellcaster University.exe"))&&File.Exists(P(folder,"Spellcaster University_Data","Managed","Assembly-CSharp.dll")),"Check the folder path and run Play.cmd again.");
+  return Path.GetFullPath(folder);
  }
  static string Find(string hash,params string[] files){
-  foreach(var f in files)if(File.Exists(f)){
-   using(var stream=File.OpenRead(f))using(var sha=SHA256.Create())
-    if(BitConverter.ToString(sha.ComputeHash(stream)).Replace("-","")==hash)return f;
-  }
-  throw new IOException("Missing or unexpected dependency. Put "+Path.GetFileName(files[0])+" beside Play.cmd.");
+  foreach(var f in files)if(Valid(f,hash))return f;
+  string name=Path.GetFileName(files[0]);
+  string url=name.EndsWith(".zip")
+   ? "https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.5/"+name
+   : "https://api.nuget.org/v3-flatcontainer/archipelago.multiclient.net/6.7.1/"+name;
+  string cache=P(root,"Runtime","Packages");
+  Directory.CreateDirectory(cache);
+  string dest=P(cache,name);
+  if(Valid(dest,hash))return dest;
+  string temp=dest+"."+Guid.NewGuid()+".part";
+  try{
+   Console.WriteLine("Downloading "+name+" ...");
+   System.Net.ServicePointManager.SecurityProtocol=System.Net.SecurityProtocolType.Tls12;
+   using(var client=new System.Net.WebClient()){
+    string proxy=Environment.GetEnvironmentVariable("HTTPS_PROXY");
+    if(!String.IsNullOrWhiteSpace(proxy))client.Proxy=new System.Net.WebProxy(proxy);
+    client.Headers["User-Agent"]="Spellcaster-University-AP/1.3.4";
+    client.DownloadFile(url,temp);
+   }
+   Ensure(Valid(temp,hash),"File verification failed.");
+   File.Copy(temp,dest,true);
+   return dest;
+  }catch(Exception e){
+   throw new IOException(e.Message+"\nDownload "+url+"\nPut the unopened file beside Play.cmd and try again.");
+  }finally{if(File.Exists(temp))File.Delete(temp);}
+ }
+ static bool Valid(string path,string hash){
+  if(!File.Exists(path))return false;
+  using(var stream=File.OpenRead(path))using(var sha=SHA256.Create())
+   return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-","")==hash;
  }
  static void InstallGame(string dir){
   var game=Game();
   string loader="BepInEx_win_x64_5.4.23.5.zip";
   string package="archipelago.multiclient.net.6.7.1.nupkg";
-  var b=Find("82F9878551030F54657792C0740D9D51A09500EEAE1FBA21106B0C441E6732C4",P(root,loader),P(home,"Downloads",loader),P(home,"Downloads","BepInEx-5.4.23.5-win-x64.zip"));
-  var ap=Find("1C4B1B68AED577B8932C4918C3D8290B82076ECF1E97C84612182362851CD37B",P(root,package),P(home,".nuget","packages","archipelago.multiclient.net","6.7.1",package));
+  var b=Find("82F9878551030F54657792C0740D9D51A09500EEAE1FBA21106B0C441E6732C4",P(root,loader));
+  var ap=Find("1C4B1B68AED577B8932C4918C3D8290B82076ECF1E97C84612182362851CD37B",P(root,package));
   Console.WriteLine("Preparing a separate copy of the game (about 7 GB)...");
   foreach(var f in new[]{"Spellcaster University.exe","UnityPlayer.dll","UnityCrashHandler64.exe","MonoBleedingEdge","Spellcaster University_Data"})Copy(P(game,f),dir);
   using(var z=ZipFile.OpenRead(b))foreach(var e in z.Entries){
@@ -117,7 +145,7 @@ class Prepare {
    else{Directory.CreateDirectory(dir);File.WriteAllText(mark,"Spellcaster University AP");}
    if(!File.Exists(ready)){
     if(server)InstallServer(dir);else InstallGame(dir);
-    File.WriteAllText(ready,"1.3.0");
+    File.WriteAllText(ready,"1.3.4");
    }
    if(server){
     Copy(P(root,"spellcaster_university.apworld"),P(dir,"custom_worlds"));
@@ -131,7 +159,7 @@ class Prepare {
      }
     }
     var folder=P(dir,"BepInEx","plugins","UniversityAP");
-    if(args.Contains("setup"))return 0;
+    if(args.Contains("setup")&&!File.Exists(P(root,"mod","UniversityAP.dll")))return 0;
     Copy(P(root,"mod","UniversityAP.dll"),folder);
 
    }

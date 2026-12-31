@@ -1,60 +1,37 @@
-# Installation
+# Getting started
 
-This project supports **Quick Play on Windows x64**. If you only generate seeds, follow the host instructions. Players need the game client. Universal Tracker is optional.
+## I'm joining a game
 
-## Get the source
+1. Install Spellcaster University through Steam on Windows. Leave about 7 GB free for the modded copy.
+2. Download **[Spellcaster-University-AP-Windows.zip](https://github.com/Akamarus/Spellcaster-University-AP/releases/latest/download/Spellcaster-University-AP-Windows.zip)**. Right-click it, choose **Extract All** and pick a folder you can keep, like Documents. Open the extracted folder.
+3. Open **SpellcasterUniversity.yaml** with Notepad. Replace `YourSlot` on the `name:` line with your player name. For example, `name: Merlin`. Save it and send the YAML to your host. If the room is already generated, use the name you originally submitted.
+4. Double-click **Play.cmd**. Leave the black window open. The first time, it downloads BepInEx and the Archipelago client library, checks both files and copies the game. You don't need to move anything into Steam.
+5. In the game, press **F8** if you don't see the connection window. Enter the address your host gave you, like `archipelago.gg:12345`. Use your slot name and leave the password blank unless your host gave you one.
+6. Click **Connect to Archipelago**. Once connected, start **Quick Play**. Coming back later? Open **Play.cmd**, reconnect to the same room and load your campus.
 
-Use **Code → Download ZIP** on GitHub and extract it to a writable folder, or clone the repo. Open PowerShell 7 in the folder containing this file. Keep the project outside the Steam game directory.
+## I want to change my settings
 
-## Host a multiworld
+Edit the YAML **before** your host generates. Keep the spaces at the start of each line. The supplied settings give you 450 checks and a goal of 30 crest fragments and 100 graduates.
 
-1. Install [Archipelago](https://archipelago.gg/) 0.6.8 and run the following command from the repository root.
+- **starting_school** picks your first school. Leave it on `any` for a random one or choose `nature`, `arcane`, `shadow`, `light` or `alchemy`.
+- **crest_fragments_required** sets how many fragments you need. Standard has 50 available.
+- **graduates** sets the number of students you need to graduate. Zero uses the preset.
 
-   ~~~powershell
-   .\source\Build.ps1 -WorldOnly
-   ~~~
+## I'm hosting
 
-2. Open Archipelago Launcher, choose **Install APWorld**, select `source/build/spellcaster_university.apworld`, and restart the launcher.
-3. Copy [Nature.yaml](examples/Nature.yaml) into the launcher's **Players** folder. Replace **YourSlot** with a unique slot name. Keep one YAML per player and remove unrelated YAMLs from the generation folder.
-4. Generate the room as usual. Share the room address and slot name with each player. Use the same APWorld version for generation and tracking.
+1. Install [Archipelago](https://archipelago.gg/) and download [spellcaster_university.apworld](https://github.com/Akamarus/Spellcaster-University-AP/releases/latest/download/spellcaster_university.apworld). You can host without owning the game.
+2. In Archipelago Launcher, choose **Install APWorld**, select the file and restart the launcher.
+3. Put the submitted YAMLs in **Players**. Include only the players for this game. Generate as usual and share the room address with everyone.
 
-The example starts with Nature, uses 450 checks and requires 30 of 50 University Crest Fragments plus 100 graduates. The client checks graduations in-game. Change the YAML before generating a seed. Editing a local YAML won't change an existing room.
+## I'm using Universal Tracker
 
-## Build the game client
+Install the same APWorld your host used and Universal Tracker in your Archipelago Launcher. Put your submitted YAML in **Players**, restart the launcher and connect Universal Tracker to your room and slot. Green follows the generation rules. Yellow can depend on time, draws or events. Use **F4** in the game to check what's actually left.
 
-Install the Windows Steam version of Spellcaster University, [PowerShell 7](https://github.com/PowerShell/PowerShell/releases), a [.NET SDK](https://dotnet.microsoft.com/download) in the default Windows location and .NET Framework 4.8. Allow about 7 GB for the separate game copy.
+## Something went wrong
 
-Download both packages and keep them **unextracted** beside Play.cmd. The launcher verifies the package hashes before copying game files.
-
-| Package | File name expected by setup |
-| --- | --- |
-| [BepInEx 5.4.23.5, Windows x64](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.5) | BepInEx_win_x64_5.4.23.5.zip |
-| [Archipelago.MultiClient.Net 6.7.1](https://www.nuget.org/packages/Archipelago.MultiClient.Net/6.7.1) | archipelago.multiclient.net.6.7.1.nupkg |
-
-Run these commands in order. Setup creates Runtime/Game from your Steam installation. The second command builds the plugin and APWorld.
-
-~~~powershell
-.\source\Build.ps1 -Setup
-.\source\Build.ps1
-.\source\build\ReleaseRules.exe
-.\source\tests\ManualGoalTest.ps1
-~~~
-
-## Connect and play
-
-1. Double-click **Play.cmd**. Keep the launcher window open while playing.
-2. Enter the room address, your exact YAML slot name and any room password. For an Archipelago-hosted game, enter **archipelago.gg** followed by a colon and the room port. The client selects secure WebSockets automatically.
-3. Connect, verify the slot and starting school, then start **Quick Play**. To resume, reconnect to the same room and load that campus.
-4. Press **F4** to review outstanding checks or **F6** for the log and chat. Use **F8** for connection settings.
-
-## Universal Tracker
-
-Install the matching Spellcaster APWorld and Universal Tracker in the same launcher. Put the matching YAML in Players, restart the launcher and open Universal Tracker. Connect with the same room and slot. Green follows generation rules. Yellow indicates possible extra checks that can depend on time, card draws or events. The tracker cannot read every in-game counter.
-
-## Updates and troubleshooting
-
-- **Missing package** — Verify the two filenames, versions and architecture. Setup expects the original downloads.
-- **No overlay** — Launch Play.cmd from the built project. Starting the Steam copy directly opens the unmodified game.
-- **Wrong seed or slot** — Check the original room and slot before loading a campus. Keep each seed's saves separate.
-- **Updating the client** — Close the game, back up Runtime/Game/UniversityAP, update the source and rerun the full build. Play.cmd copies the updated plugin into the runtime on launch.
-- **Reporting a problem** — Include the client and APWorld versions, what you did and what happened. Check Runtime/Game/APLogs locally. Redact chat, player names, addresses and credentials before sharing any log excerpts.
+- **Can't find the game?** Right-click Spellcaster University in Steam, choose **Manage > Browse local files**, copy the folder address and paste it into the launcher when asked.
+- **Download failed?** Open the link printed in the launcher. Save the file beside Play.cmd without extracting it and try again.
+- **No overlay?** Start through Play.cmd and try F7 or F8. If you have no Play.cmd, check that you downloaded the Windows ZIP under Assets.
+- **Can't connect?** Check the port and the name in the YAML your host used. You can type the address directly without adding wss://.
+- **Updating?** Close the game and back up **Runtime/Game/UniversityAP**. Extract the new ZIP over the same folder, replacing the launcher and mod. Keep your existing player YAML somewhere safe first. The new ZIP includes a blank template.
+- **Still stuck?** [Open an issue](https://github.com/Akamarus/Spellcaster-University-AP/issues) with what happened and your versions. Logs are in **Runtime/Game/APLogs**. Remove private details and chat before sharing.

@@ -1,0 +1,27 @@
+Spellcaster University AP | Windows Steam | Quick Play only
+
+1. Right-click the ZIP and choose Extract All. Keep the files together.
+2. Open SpellcasterUniversity.yaml in Notepad. Change YourSlot to your
+   player name, save it and send it to your host. Already in a room?
+   Skip this step and use the name you gave your host.
+3. Double-click Play.cmd. The first launch downloads two dependencies
+   and makes a separate copy of the game. Allow about 7 GB of free space.
+   Leave the launcher open while you play.
+4. Press F8 if the connection window isn't open. Enter the room address
+   (like archipelago.gg:12345), your slot name and the password if needed.
+   Click Connect to Archipelago, then start Quick Play.
+
+Use Play.cmd every time. Launching through Steam starts the normal game.
+To resume, connect to the same room and load your campus.
+
+F4  Remaining checks     F5  Careers     F6  Chat and history
+F7  Show or hide HUD     F8  Connection and save options
+
+The included YAML starts you with a random school. Collect 30 of the 50
+crest fragments and graduate 100 students to win. Your host's settings
+may differ. The game reports your goal automatically.
+
+Hosting or using Universal Tracker? Install spellcaster_university.apworld
+through Archipelago Launcher and restart it. Only the host needs to generate.
+
+More help: https://github.com/Akamarus/Spellcaster-University-AP/blob/main/INSTALL.md

@@ -194,10 +194,8 @@ class ReleaseRules {
   Console.WriteLine("PASS Grandmaster classroom totals 5-20, missing basics, HUD counts and reload");
   p.Battles=0;p.Targets[4]=0;Expect(p.Won,"optional battles");
   p.Targets[4]=1;Expect(!p.Won,"explicit battle requirement");
-  p.Key="test";p.ApplyLocalGoal("different");Expect(!p.Won,"wrong local slot");
-  p.ApplyLocalGoal("test");Expect(p.Won&&p.Targets[4]==1,"local goal override preserves slot");
   p.Goal=5;Expect(!p.Won,"Explorer still requires battles");
-  p.Goal=0;p.ApplyLocalGoal(null);
+  p.Goal=0;
   p.Targets=new int[7];Expect(p.Won,"optional targets");
   Console.WriteLine("PASS all construction gates, crowded campus, saved counters, nine Grandmaster requirements");
  }

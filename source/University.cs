@@ -14,7 +14,7 @@ using Archipelago.MultiClient.Net.Enums;
 using Newtonsoft.Json;
 
 namespace UniversityAP {
-[BepInPlugin("dev.jackburke.spellcaster.ap","Spellcaster University AP","1.3.3")]
+[BepInPlugin("dev.jackburke.spellcaster.ap","Spellcaster University AP","1.3.4")]
 public sealed partial class University : BaseUnityPlugin {
  const long Base=89562000;
  const string Game="Spellcaster University";
@@ -27,7 +27,7 @@ public sealed partial class University : BaseUnityPlugin {
  static readonly string[] Infra={"Dortoir","Refectoire","SalleDesProfs"};
  internal bool ready,loading,giving,fault;
  internal string mode="",message="Connect to Archipelago before starting Quick Play.",key="";
- string root,optionalBattleSlot;
+ string root;
  internal int start;
 
  bool campus=true,expanded=true,specialistMode=true,individual=true;
@@ -40,8 +40,6 @@ public sealed partial class University : BaseUnityPlugin {
   reflector?.GetField("_dynamicCodeGeneration",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic)?.SetValue(null,false);
   root=Path.Combine(Paths.GameRootPath,"UniversityAP");
   Directory.CreateDirectory(Path.Combine(root,"Saves"));
-  string slotFile=Path.Combine(root,"OptionalBattles.txt");
-  if(File.Exists(slotFile))optionalBattleSlot=File.ReadAllText(slotFile).Trim();
   MetaData.finalPath=root;MetaData.pathFixed=true;
   var h=new Harmony("dev.jackburke.suap");
   Patch(h,typeof(MetaData),"setPath",nameof(PathGuard));
@@ -97,7 +95,6 @@ public sealed partial class University : BaseUnityPlugin {
    var json=Encoding.UTF8.GetString(Convert.FromBase64String(raw.Substring(from,raw.IndexOf("-->",from,StringComparison.Ordinal)-from)));
    u.P=JsonConvert.DeserializeObject<Progress>(json);
    if(u.P==null||string.IsNullOrEmpty(u.P.Key))throw new Exception("Invalid AP state");
-   u.P.ApplyLocalGoal(u.optionalBattleSlot);
    if(u.P.Pool!=null){u.Disconnect();u.mode="Legacy";u.key=u.P.Key;u.start=u.P.Start;}
    else if(u.key!=u.P.Key||(u.pendingRules!=null&&!u.pendingRules.SameObjective(u.P))){u.mode="";u.key="";u.Disconnect();u.open=true;}
    u.newMode=u.P.Release;u.pendingRules=null;u.campus=u.P.Campus;u.individual=u.P.Individual;u.expanded=u.P.Expanded;u.specialistMode=u.P.SpecialistMode;u.announced=u.P.Won;u.RestoreClient();u.saveDue=Time.realtimeSinceStartup+60;u.saved="Loaded from disk";
@@ -317,7 +314,6 @@ public sealed partial class University : BaseUnityPlugin {
  Vector2 scroll;
 
  void Disconnect(){
-  manualGoal.Reset();
   scout=null;
   retryAt=0;links=null;Interlocked.Exchange(ref incomingDeaths,0);
   var old=session;session=null;ShutdownSocket(old);
@@ -398,7 +394,6 @@ public sealed partial class University : BaseUnityPlugin {
      if(pendingRules==null)return;
      P=pendingRules;pendingRules=null;P.Key=key;P.Start=start;
     }else P=new Progress{Campus=campus,Individual=individual,Key=key,Start=start,Expanded=expanded,SpecialistMode=specialistMode};
-    P.ApplyLocalGoal(optionalBattleSlot);
     announced=false;
    }
    if(!P.Starter){

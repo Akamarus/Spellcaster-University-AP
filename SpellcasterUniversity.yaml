@@ -1,5 +1,6 @@
 # Spellcaster University AP 1.3.2 | Quick Play | Standard | 450 checks
 # Crest Hunt requires 30 of 50 fragments and 100 graduates with these presets.
+# Replace YourSlot with your player name before sending this to the host.
 name: YourSlot
 game: Spellcaster University
 description: Quick Play
@@ -11,7 +12,8 @@ Spellcaster University:
   # Zero selects preset counts. Available caps at 30/50/75. Required caps at available.
   crest_fragments_available: 0
   crest_fragments_required: 30
-  starting_school: nature
+  # Choose any, nature, arcane, shadow, light or alchemy. Any picks one at random.
+  starting_school: any
   graduates: 0
   construction_limits: true
   career_checks: true
