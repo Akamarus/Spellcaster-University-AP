@@ -1,0 +1,17 @@
+/Runtime/
+/Players/
+/mod/
+/source/build/
+*.dll
+*.exe
+*.apworld
+*.zip
+*.nupkg
+*.log
+*.xml
+*.apsave
+*.archipelago
+__pycache__/
+*.pyc
+.env*
+.vs/

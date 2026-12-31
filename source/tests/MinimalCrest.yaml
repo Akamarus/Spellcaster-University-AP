@@ -1,0 +1,40 @@
+description: Spellcaster University Template, generated with https://github.com/ionium-ap/Archipelago-fuzzer/tree/0.6.2
+game: Spellcaster University
+requires:
+  version: 0.6.8
+Spellcaster University:
+  progression_balancing: 1
+  accessibility: minimal
+  forces_of_evil: paused
+  death_link: 'true'
+  equipment_shuffle: 'false'
+  gm_classrooms: 10
+  gm_upgrades: 2
+  gm_careers: 71
+  gm_utilities: 6
+  gm_allies: 4
+  gm_wins: 18
+  gm_artifacts: 25
+  gm_disciplines: -1
+  pool_size: standard
+  goal: crest_hunt
+  crest_fragments_available: 74
+  crest_fragments_required: 27
+  starting_school: shadow
+  graduates: 156
+  trap_percentage: 39
+  construction_limits: 'false'
+  career_checks: 'true'
+  artifact_checks: 'true'
+  artifact_shuffle: 'false'
+  faction_checks: 'false'
+  dungeon_checks: 'true'
+  local_items: []
+  non_local_items: []
+  start_inventory: {}
+  start_hints: []
+  start_location_hints: []
+  exclude_locations: []
+  priority_locations: []
+  item_links: []
+  plando_items: []
