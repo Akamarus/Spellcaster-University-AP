@@ -1,31 +1,23 @@
-# Spellcaster University AP
+# Spellcaster University Archipelago
 
-This adds [Archipelago](https://archipelago.gg/) to Spellcaster University. It works in **Quick Play on the Windows Steam version**. Campaign isn't supported.
+Collect 30 of the 50 crest fragments and graduate 100 students to win. I use these settings for syncs (450 checks). You start with a random school and can finish without clearing every check.
 
-[Download the Windows ZIP](https://github.com/Akamarus/Spellcaster-University-AP/releases/latest/download/Spellcaster-University-AP-Windows.zip) · [Setup and troubleshooting](INSTALL.md) · [All downloads](https://github.com/Akamarus/Spellcaster-University-AP/releases/latest)
+## Install on Windows
 
-## How to play
+1. Close the game and download [Spellcaster-University-AP-Windows.zip](https://github.com/Akamarus/Spellcaster-University-AP/releases/download/v1.3.4/Spellcaster-University-AP-Windows.zip). Right-click the ZIP and choose **Extract All**.
+2. Open `SpellcasterUniversity.yaml` in Notepad, replace `YourSlot` with your player name and send the file to your host. If the room is already generated, use the name you submitted.
+3. Double-click `Play.cmd` and leave the window open. The first launch downloads the required files and makes a separate copy of the game (about 7 GB).
+4. Enter your room address and slot name in the Archipelago panel. Click **Connect to Archipelago**, wait for **Connected**, then start **Quick Play**. Give each seed its own save and reconnect before loading it.
 
-1. Extract the ZIP. Open **SpellcasterUniversity.yaml** in Notepad, change **YourSlot** to your name and send the file to your host.
-2. Double-click **Play.cmd**. The first launch takes a few minutes and needs about 7 GB free. It makes a separate copy so you can still play normally through Steam.
-3. Enter your room address and slot name, click **Connect to Archipelago** and start **Quick Play**. Press **F8** if the connection window is closed.
+**Coming back to play?** Use `Play.cmd` each time. Launching through Steam opens the unmodded game.
 
-## What am I trying to do?
+**F4** shows remaining checks. **F5** shows career requirements. **F6** opens chat and item history. **F7** toggles the overlay. **F8** opens connection and save settings.
 
-With the included YAML, get **30 of the 50 crest fragments** and **graduate 100 students**. You can finish without clearing every check.
+## Hosting and Universal Tracker
 
-You start with one random school. Build rooms, earn mana and graduate students to send items to the other players. When you unlock a basic classroom you get a copy. For specialist classrooms, you still have to draw the card.
+- **Hosts** need [spellcaster_university.apworld](https://github.com/Akamarus/Spellcaster-University-AP/releases/download/v1.3.4/spellcaster_university.apworld) in `custom_worlds` and Archipelago 0.6.8 or newer.
+- **Optional UT** uses that same APWorld plus `tracker.apworld` in `custom_worlds`. Put your YAML in `Players`, restart the launcher and open **Universal Tracker**.
 
-| Key | What it does |
-| --- | --- |
-| F4 | See what checks you have left |
-| F5 | Look up career requirements |
-| F6 | Open chat and see what you sent and received |
-| F7 | Hide or show the overlay |
-| F8 | Connect or save |
+[Player YAML](https://github.com/Akamarus/Spellcaster-University-AP/releases/download/v1.3.4/SpellcasterUniversity.yaml) · [Setup and troubleshooting](https://github.com/Akamarus/Spellcaster-University-AP/blob/main/INSTALL.md) · [Build instructions](https://github.com/Akamarus/Spellcaster-University-AP/blob/main/BUILD.md)
 
-## Hosting or tracking?
-
-[Download the APWorld](https://github.com/Akamarus/Spellcaster-University-AP/releases/latest/download/spellcaster_university.apworld) and [player YAML](https://github.com/Akamarus/Spellcaster-University-AP/releases/latest/download/SpellcasterUniversity.yaml). Both are also in the Windows ZIP. The game client is 1.3.4 and the APWorld is 1.3.2. I tested with Archipelago 0.6.8.
-
-[Build instructions](BUILD.md) · [Report an issue](https://github.com/Akamarus/Spellcaster-University-AP/issues)
+Built for Spellcaster University on Steam (Windows x64). **Quick Play only.** Client **1.3.4** uses APWorld **1.3.2**.
