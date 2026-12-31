@@ -1,38 +1,12 @@
-# Spellcaster University AP 1.3.2 | Quick Play | Standard | 450 checks
-# Crest Hunt requires 30 of 50 fragments and 100 graduates with these presets.
-# Replace YourSlot with your player name before sending this to the host.
+# Replace YourSlot with your player name. Everything else is ready to use.
 name: YourSlot
 game: Spellcaster University
-description: Quick Play
-Spellcaster University:
-  accessibility: full
-  progression_balancing: 50
-  pool_size: standard
-  goal: crest_hunt
-  # Zero selects preset counts. Available caps at 30/50/75. Required caps at available.
-  crest_fragments_available: 0
-  crest_fragments_required: 30
-  # Choose any, nature, arcane, shadow, light or alchemy. Any picks one at random.
-  starting_school: any
-  graduates: 0
-  construction_limits: true
-  career_checks: true
-  artifact_checks: true
-  artifact_shuffle: false
-  faction_checks: true
-  dungeon_checks: true
-  trap_percentage: 0
-  forces_of_evil: paused
-  death_link: false
-  equipment_shuffle: true
-  # 5-20 distinct classrooms, including all five basic rooms.
-  gm_classrooms: 20
-  # Other Grandmaster objectives follow pool size. Zero disables an objective.
-  gm_upgrades: -1
-  gm_careers: -1
-  gm_utilities: -1
-  gm_allies: -1
-  gm_wins: 0
-  gm_artifacts: -1
-  gm_disciplines: -1
 
+Spellcaster University:
+  starting_school: any           # Random, or pick nature, arcane, shadow, light or alchemy
+  pool_size: standard            # short (200 checks), standard (450) or extended (600)
+  goal: crest_hunt               # Collect fragments AND graduate students
+  crest_fragments_required: 30   # Out of 50 on standard
+  graduates: 100                 # Students needed to win
+
+# More options: https://github.com/Akamarus/Spellcaster-University-AP#yaml-settings

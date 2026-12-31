@@ -13,9 +13,7 @@
 
 Edit the YAML **before** your host generates. Keep the spaces at the start of each line. The supplied settings give you 450 checks and a goal of 30 crest fragments and 100 graduates.
 
-- **starting_school** picks your first school. Leave it on `any` for a random one or choose `nature`, `arcane`, `shadow`, `light` or `alchemy`.
-- **crest_fragments_required** sets how many fragments you need. Standard has 50 available.
-- **graduates** sets the number of students you need to graduate. Zero uses the preset.
+[Player settings](README.md#yaml-settings) · [Optional settings and goals](SETTINGS.md)
 
 ## I'm hosting
 
