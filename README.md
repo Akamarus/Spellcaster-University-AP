@@ -8,6 +8,8 @@ A Quick Play integration for the Windows Steam edition of Spellcaster University
 | BepInEx client | 1.3.3 |
 | Tested Archipelago | 0.6.8 |
 
+**[Installation guide](INSTALL.md)** · [Nature example](examples/Nature.yaml) · [Tests](source/tests/README.txt)
+
 ## Host a game
 
 1. Run `./source/Build.ps1 -WorldOnly` in PowerShell. The APWorld can be built without the game.
@@ -51,4 +53,3 @@ Install Universal Tracker separately and use the host's APWorld and YAML. Green 
 Client 1.3.3 includes a manual goal override. With host approval only, `/forcegoal` followed by `/forcegoal confirm` within 60 seconds reports completion without checking the victory requirements. This can trigger automatic item release. The server announces the goal. Treat other chat input as public.
 
 See [test notes](source/tests/README.txt) for regression and local multiworld tests. The repository excludes Steam files, game saves, third-party binaries and generated rooms.
-
