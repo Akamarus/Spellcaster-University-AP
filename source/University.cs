@@ -14,7 +14,7 @@ using Archipelago.MultiClient.Net.Enums;
 using Newtonsoft.Json;
 
 namespace UniversityAP {
-[BepInPlugin("dev.jackburke.spellcaster.ap","Spellcaster University AP","1.3.4")]
+[BepInPlugin("dev.jackburke.spellcaster.ap","Spellcaster University AP","1.3.5")]
 public sealed partial class University : BaseUnityPlugin {
  const long Base=89562000;
  const string Game="Spellcaster University";

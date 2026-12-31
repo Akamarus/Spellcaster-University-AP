@@ -5,9 +5,9 @@
 1. Install Spellcaster University through Steam on Windows. Leave about 7 GB free for the modded copy.
 2. Download **[Spellcaster-University-AP-Windows.zip](https://github.com/Akamarus/Spellcaster-University-AP/releases/latest/download/Spellcaster-University-AP-Windows.zip)**. Right-click it, choose **Extract All** and pick a folder you can keep, like Documents. Open the extracted folder.
 3. Open **SpellcasterUniversity.yaml** with Notepad. Replace `YourSlot` on the `name:` line with your player name. For example, `name: Merlin`. Save it and send the YAML to your host. If the room is already generated, use the name you originally submitted.
-4. Double-click **Play.cmd**. Leave the black window open. The first time, it downloads BepInEx and the Archipelago client library, checks both files and copies the game. You don't need to move anything into Steam.
+4. Double-click **SpellcasterAP.exe**. Click **Install and play**. The first time, it downloads BepInEx and the Archipelago client library, checks both files and copies the game. You don't need to move anything into Steam.
 5. In the game, press **F8** if you don't see the connection window. Enter the address your host gave you, like `archipelago.gg:12345`. Use your slot name and leave the password blank unless your host gave you one.
-6. Click **Connect to Archipelago**. Once connected, start **Quick Play**. Coming back later? Open **Play.cmd**, reconnect to the same room and load your campus.
+6. Click **Connect to Archipelago**. Once connected, start **Quick Play**. Coming back later? Open **SpellcasterAP.exe**, reconnect to the same room and load your campus.
 
 ## I want to change my settings
 
@@ -29,9 +29,9 @@ Install the same APWorld your host used and Universal Tracker in your Archipelag
 
 ## Something went wrong
 
-- **Can't find the game?** Right-click Spellcaster University in Steam, choose **Manage > Browse local files**, copy the folder address and paste it into the launcher when asked.
-- **Download failed?** Open the link printed in the launcher. Save the file beside Play.cmd without extracting it and try again.
-- **No overlay?** Start through Play.cmd and try F7 or F8. If you have no Play.cmd, check that you downloaded the Windows ZIP under Assets.
+- **Can't find the game?** Right-click Spellcaster University in Steam, choose **Manage > Browse local files**, then select **Spellcaster University.exe** in the launcher file picker.
+- **Download failed?** Open the link shown in the error message. Save the file beside SpellcasterAP.exe without extracting it and try again.
+- **No overlay?** Start through SpellcasterAP.exe and try F7 or F8. If you have no SpellcasterAP.exe, check that you downloaded the Windows ZIP under Assets.
 - **Can't connect?** Check the port and the name in the YAML your host used. You can type the address directly without adding wss://.
-- **Updating?** Close the game and back up **Runtime/Game/UniversityAP**. Extract the new ZIP over the same folder, replacing the launcher and mod. Keep your existing player YAML somewhere safe first. The new ZIP includes a blank template.
+- **Updating?** Close the game and back up **Runtime/Game/UniversityAP**. Extract the new ZIP over the same folder, replacing the launcher and mod. Keep your existing player YAML somewhere safe first. The ZIP includes a fresh player template. Use SpellcasterAP.exe after updating.
 - **Still stuck?** [Open an issue](https://github.com/Akamarus/Spellcaster-University-AP/issues) with what happened and your versions. Logs are in **Runtime/Game/APLogs**. Remove private details and chat before sharing.

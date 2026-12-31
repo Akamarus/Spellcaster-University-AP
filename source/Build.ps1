@@ -19,11 +19,11 @@ try{
 }
 if($WorldOnly){return}
 $compiler="$env:windir\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-& $compiler /nologo /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll "/out:$(Split-Path $s)\Prepare.exe" "$s\Prepare.cs"
+& $compiler /nologo /target:winexe /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll "/out:$(Split-Path $s)\SpellcasterAP.exe" "$s\Prepare.cs" "$s\Launcher.cs"
 if($LASTEXITCODE){throw "launcher build"}
 
 if($Setup){
- & (Join-Path (Split-Path $s) 'Prepare.exe') setup
+ & (Join-Path (Split-Path $s) 'SpellcasterAP.exe') setup | Out-Host
  if($LASTEXITCODE){throw "runtime setup"}
  return
 }

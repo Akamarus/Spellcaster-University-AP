@@ -11,6 +11,6 @@ For the client, install the Steam game, .NET Framework 4.8 and a .NET SDK in its
 ./Release.ps1
 ~~~
 
-Setup downloads and verifies BepInEx 5.4.23.5 x64 and Archipelago.MultiClient.Net 6.7.1 and creates Runtime/Game. Release.ps1 compiles the client, runs the rules tests and writes the Windows ZIP, APWorld and YAML to source/build/Release. Play.cmd starts the game.
+Setup downloads and verifies BepInEx 5.4.23.5 x64 and Archipelago.MultiClient.Net 6.7.1 and creates Runtime/Game. Release.ps1 compiles the client, runs the rules tests and writes the Windows ZIP, APWorld and YAML to source/build/Release. SpellcasterAP.exe starts the game.
 
 See [test notes](source/tests/README.txt) for the optional tracker, career and generation tests.

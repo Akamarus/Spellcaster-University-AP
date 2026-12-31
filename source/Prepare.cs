@@ -7,7 +7,7 @@ using System.Text.RegularExpressions;
 using System.Collections.Generic;
 using System.Diagnostics;
 
-class Prepare {
+partial class Prepare {
  [System.Runtime.InteropServices.DllImport("kernel32.dll",SetLastError=true)]
  static extern bool IsProcessInJob(IntPtr process,IntPtr job,out bool inJob);
  [System.Runtime.InteropServices.DllImport("kernel32.dll",SetLastError=true)]
@@ -47,10 +47,9 @@ class Prepare {
    string game=P(library,"steamapps","common","Spellcaster University");
    if(File.Exists(P(game,"Spellcaster University_Data","Managed","Assembly-CSharp.dll")))return game;
   }
-  Console.WriteLine("I couldn't find Spellcaster University. In Steam, right-click the game and choose Manage > Browse local files.");
-  Console.Write("Paste the folder path here and press Enter: ");
-  var folder=(Console.ReadLine()??"").Trim().Trim('"');
-  Ensure(Directory.Exists(folder)&&File.Exists(P(folder,"Spellcaster University.exe"))&&File.Exists(P(folder,"Spellcaster University_Data","Managed","Assembly-CSharp.dll")),"Check the folder path and run Play.cmd again.");
+  Report("Select Spellcaster University.exe from your Steam folder.");
+  var folder=Browse();
+  Ensure(Directory.Exists(folder)&&File.Exists(P(folder,"Spellcaster University.exe"))&&File.Exists(P(folder,"Spellcaster University_Data","Managed","Assembly-CSharp.dll")),"Check the folder path and run SpellcasterAP.exe again.");
   return Path.GetFullPath(folder);
  }
  static string Find(string hash,params string[] files){
@@ -65,19 +64,19 @@ class Prepare {
   if(Valid(dest,hash))return dest;
   string temp=dest+"."+Guid.NewGuid()+".part";
   try{
-   Console.WriteLine("Downloading "+name+" ...");
+   Report("Downloading "+name+" ...");
    System.Net.ServicePointManager.SecurityProtocol=System.Net.SecurityProtocolType.Tls12;
    using(var client=new System.Net.WebClient()){
     string proxy=Environment.GetEnvironmentVariable("HTTPS_PROXY");
     if(!String.IsNullOrWhiteSpace(proxy))client.Proxy=new System.Net.WebProxy(proxy);
-    client.Headers["User-Agent"]="Spellcaster-University-AP/1.3.4";
+    client.Headers["User-Agent"]="Spellcaster-University-AP/1.3.5";
     client.DownloadFile(url,temp);
    }
    Ensure(Valid(temp,hash),"File verification failed.");
    File.Copy(temp,dest,true);
    return dest;
   }catch(Exception e){
-   throw new IOException(e.Message+"\nDownload "+url+"\nPut the unopened file beside Play.cmd and try again.");
+   throw new IOException(e.Message+"\nDownload "+url+"\nPut the unopened file beside SpellcasterAP.exe and try again.");
   }finally{if(File.Exists(temp))File.Delete(temp);}
  }
  static bool Valid(string path,string hash){
@@ -91,8 +90,9 @@ class Prepare {
   string package="archipelago.multiclient.net.6.7.1.nupkg";
   var b=Find("82F9878551030F54657792C0740D9D51A09500EEAE1FBA21106B0C441E6732C4",P(root,loader));
   var ap=Find("1C4B1B68AED577B8932C4918C3D8290B82076ECF1E97C84612182362851CD37B",P(root,package));
-  Console.WriteLine("Preparing a separate copy of the game (about 7 GB)...");
+  Report("Preparing a separate copy of the game (about 7 GB)...");
   foreach(var f in new[]{"Spellcaster University.exe","UnityPlayer.dll","UnityCrashHandler64.exe","MonoBleedingEdge","Spellcaster University_Data"})Copy(P(game,f),dir);
+  Report("Installing the mod loader and Archipelago library...");
   using(var z=ZipFile.OpenRead(b))foreach(var e in z.Entries){
    var path=Path.GetFullPath(P(dir,e.FullName));
    Ensure(path.StartsWith(dir+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase),"Invalid loader path.");
@@ -136,8 +136,7 @@ class Prepare {
   int n;Ensure(int.TryParse(choice,out n)&&n>0&&n<=files.Length,"Invalid room number.");
   return files[n-1];
  }
- static int Main(string[] args){
-  try{
+ static int Run(string[] args){
    bool server=args.Contains("server");
    string dir=P(root,"Runtime",server?"LocalServer":"Game");
    string mark=P(dir,"SUAP-owned.txt"), ready=P(dir,"ready.txt");
@@ -145,7 +144,7 @@ class Prepare {
    else{Directory.CreateDirectory(dir);File.WriteAllText(mark,"Spellcaster University AP");}
    if(!File.Exists(ready)){
     if(server)InstallServer(dir);else InstallGame(dir);
-    File.WriteAllText(ready,"1.3.4");
+    File.WriteAllText(ready,"1.3.5");
    }
    if(server){
     Copy(P(root,"spellcaster_university.apworld"),P(dir,"custom_worlds"));
@@ -155,7 +154,7 @@ class Prepare {
      string active=null;
      try{active=current.MainModule.FileName;}catch{}
      if(string.Equals(active,P(dir,"Spellcaster University.exe"),StringComparison.OrdinalIgnoreCase)){
-      Console.WriteLine("The AP game is already open.");return 0;
+      throw new IOException("The AP game is already open. Switch to the running game to continue.");
      }
     }
     var folder=P(dir,"BepInEx","plugins","UniversityAP");
@@ -170,7 +169,7 @@ class Prepare {
    string exe=server?"ArchipelagoServer.exe":"Spellcaster University.exe";
    var start=new ProcessStartInfo(P(dir,exe),server?"--host 127.0.0.1 --port 38281 \""+room+"\"":"");
    start.WorkingDirectory=dir;start.UseShellExecute=false;
-   if(server)Console.WriteLine("Keep open. Connect in Play.cmd to 127.0.0.1:38281 using your YAML name (default YourSlot).");
+   if(server)Console.WriteLine("Keep open. Connect in SpellcasterAP.exe to 127.0.0.1:38281 using your YAML name (default YourSlot).");
    if(server){using(var host=Process.Start(start)){host.WaitForExit();return host.ExitCode;}}
    string logs=P(dir,"APLogs");
    Directory.CreateDirectory(logs);
@@ -179,9 +178,10 @@ class Prepare {
    string trace=prefix+".session.log";
    var policy=LaunchPolicy();
    File.WriteAllText(trace,DateTimeOffset.Now.ToString("o")+" launcher job policy "+policy+"\r\n");
-   if(policy=="kill on job close")Console.WriteLine("This session may close the game when the host exits. Launch Play.cmd from Windows File Explorer for independent play.");
-   Console.WriteLine("Keep this window open while playing. Game logs are in Runtime\\Game\\APLogs.");
+   Report("Starting Spellcaster University...");
+   start.CreateNoWindow=true;
    using(var game=Process.Start(start)){
+    if(window!=null)window.Invoke((Action)delegate {window.Hide();});
     try{
      File.AppendAllText(trace,"PID "+game.Id+"  Windows job membership "+JobStatus(game)+"\r\n");
      while(!game.WaitForExit(30000)){
@@ -199,6 +199,5 @@ class Prepare {
     Console.WriteLine(result);
     return game.ExitCode==0?0:1;
    }
-  }catch(Exception ex){Console.Error.WriteLine(ex.Message);return 1;}
  }
 }

@@ -4,14 +4,14 @@ Spellcaster University AP | Windows Steam | Quick Play only
 2. Open SpellcasterUniversity.yaml in Notepad. Change YourSlot to your
    player name, save it and send it to your host. Already in a room?
    Skip this step and use the name you gave your host.
-3. Double-click Play.cmd. The first launch downloads two dependencies
+3. Open SpellcasterAP.exe and click Install and play. Setup downloads two files
    and makes a separate copy of the game. Allow about 7 GB of free space.
-   Leave the launcher open while you play.
+   Next time, just click Play.
 4. Press F8 if the connection window isn't open. Enter the room address
    (like archipelago.gg:12345), your slot name and the password if needed.
    Click Connect to Archipelago, then start Quick Play.
 
-Use Play.cmd every time. Launching through Steam starts the normal game.
+Use SpellcasterAP.exe every time. Launching through Steam starts the normal game.
 To resume, connect to the same room and load your campus.
 
 F4  Remaining checks     F5  Careers     F6  Chat and history
